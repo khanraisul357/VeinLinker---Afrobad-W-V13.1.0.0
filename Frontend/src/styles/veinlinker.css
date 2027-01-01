@@ -56,6 +56,29 @@ textarea {
 
 
 /* ============================================================
+   FORM ELEMENTS — SHARED
+   Used by Registration and future forms
+   ============================================================ */
+
+input,
+select,
+textarea {
+    box-sizing: border-box;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+/* ============================================================
    CONTAINER
    ============================================================ */
 
@@ -199,6 +222,10 @@ textarea {
     font-size: var(--font-lg);
 }
 
+.btn-block {
+    width: 100%;
+}
+
 
 /* ============================================================
    TEXT
@@ -273,6 +300,7 @@ textarea {
 
 }
 
+
 /* ============================================================
    TOUCH DEVICE — DESKTOP MODE FIX
    Handles phones/tablets using Chrome "Desktop site"
@@ -281,6 +309,7 @@ textarea {
 @media (pointer: coarse) and (hover: none) {
 
     /* HERO */
+
     .hero {
         min-height: auto;
         height: auto;
@@ -289,18 +318,24 @@ textarea {
         align-items: flex-start;
     }
 
+
     /* HERO CONTENT */
+
     .hero-content {
         grid-template-columns: 1fr;
         gap: var(--space-2xl);
     }
 
+
     /* HERO VISUAL */
+
     .hero-visual {
         order: -1;
     }
 
+
     /* HERO TEXT */
+
     .hero-text {
         text-align: center;
     }
@@ -310,22 +345,30 @@ textarea {
         margin-right: auto;
     }
 
+
     /* BUTTONS */
+
     .hero-actions {
         justify-content: center;
     }
 
+
     /* STATISTICS */
+
     .hero-stats {
         justify-content: center;
     }
 
+
     /* HOW IT WORKS */
+
     .steps-grid {
         grid-template-columns: 1fr;
     }
 
+
     /* SECTION */
+
     .section {
         padding: var(--space-xl) 0;
     }

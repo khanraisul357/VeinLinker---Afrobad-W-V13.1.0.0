@@ -70,7 +70,32 @@ public class RegistrationService {
 	@Autowired
 	private UserDocumentVerificationRepository userDocumentVerificationRepository;
 	
-	
+	//Password Validation
+	private void validatePassword(String password) {
+	    if (password == null || password.isEmpty()) {
+	        throw new IllegalArgumentException("Password is required!");
+	    }
+
+	    if (password.length() < 6) {
+	        throw new IllegalArgumentException("Password must be at least 6 characters long!");
+	    }
+
+	    if (!password.matches(".*[A-Z].*")) {
+	        throw new IllegalArgumentException("Password must include at least one uppercase letter!");
+	    }
+
+	    if (!password.matches(".*[a-z].*")) {
+	        throw new IllegalArgumentException("Password must include at least one lowercase letter!");
+	    }
+
+	    if (!password.matches(".*\\d.*")) {
+	        throw new IllegalArgumentException("Password must include at least one number!");
+	    }
+
+	    if (!password.matches(".*[^A-Za-z0-9].*")) {
+	        throw new IllegalArgumentException("Password must include at least one symbol!");
+	    }
+	}
 	
 	// Isolated Business Validation Method
     private void validateForm1(RegistrationForm1Request request) {
@@ -81,6 +106,8 @@ public class RegistrationService {
         if (repository.existsByPhone(request.getPhone())) {
             throw new IllegalArgumentException("Phone number is already registered!");
         }
+        
+        validatePassword(request.getPassword());
         
         if (!request.getPassword().equals(request.getConfirmPassword())) {
             throw new IllegalArgumentException("Passwords do not match!");
@@ -131,6 +158,7 @@ public class RegistrationService {
 		
 		
 	}
+	
 	
 	
 	public RegistrationForm2Response processForm2(RegistrationForm2Request request) {
