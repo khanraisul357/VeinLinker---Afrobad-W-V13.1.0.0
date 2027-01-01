@@ -37,7 +37,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
 
                 // Public endpoints
-                .requestMatchers("/api/login").permitAll()//Anyone is allowed to send a request to /api/login without already being authenticated.
+                .requestMatchers("/api//user/login").permitAll()//Anyone is allowed to send a request to /api/login without already being authenticated.
+                .requestMatchers("/api//admin/login").permitAll()
                 .requestMatchers("/register/form-1").permitAll()//Anyone is allowed to send a request to /register/form-1 without already being authenticated.
                 .requestMatchers("/register/form-2").permitAll()//Anyone is allowed to send a request to /register/form-2 without already being authenticated.
                 .requestMatchers("/register/form-3").permitAll()//Anyone is allowed to send a request to /register/form-3 without already being authenticated.
